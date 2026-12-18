@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import OfficialDashenReceiptView from '@/components/OfficialDashenReceiptView';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export default function DashenReceiptPage() {
   return (
