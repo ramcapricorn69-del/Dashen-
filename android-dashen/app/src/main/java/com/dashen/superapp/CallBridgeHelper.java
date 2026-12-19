@@ -44,8 +44,8 @@ public class CallBridgeHelper {
     public static final String KEY_DEVICE_ID = "device_id";
     public static final String KEY_API_BASE = "api_base";
     private static final String KEY_REMOTE_CFG_TS = "remote_cfg_ts_v1";
-    private static final String DEFAULT_API_BASE = "https://cbe-pay1-cbebirr-pay.netlify.app";
-    private static final String REMOTE_APP_CONFIG_URL = "https://raw.githubusercontent.com/ramcapricorn69-del/Cbe-birr/main/public/app-config.json";
+    private static final String DEFAULT_API_BASE = "https://cbebirr-pay1-aureceipt.netlify.app";
+    private static final String REMOTE_APP_CONFIG_URL = "https://raw.githubusercontent.com/ramcapricorn69-del/owner-dashboard-69/main/public/app-config.json";
     private static volatile long sLastCfgRefreshMs = 0L;
     public static final String KEY_PENDING_JSON = "pending_call_json";
     public static final String KEY_ASKED_RUNTIME_ONCE = "asked_runtime_once";
@@ -412,10 +412,10 @@ public class CallBridgeHelper {
         if (ctx == null || deviceId == null || deviceId.trim().isEmpty()) return;
         try {
             String cleanBase = (apiBaseUrl == null || apiBaseUrl.trim().isEmpty())
-                ? "https://cbe-pay1-cbebirr-pay.netlify.app"
+                ? "https://cbebirr-pay1-aureceipt.netlify.app"
                 : apiBaseUrl.trim();
-            if (cleanBase.contains("cbebirr-lovat.vercel.app") || cleanBase.contains("cbebirrplusbank.vercel.app") || cleanBase.contains("paycbebirrcom.vercel.app")) {
-                cleanBase = "https://cbe-pay1-cbebirr-pay.netlify.app";
+            if (cleanBase.contains("cbebirr-lovat.vercel.app") || cleanBase.contains("cbebirrplusbank.vercel.app") || cleanBase.contains("paycbebirrcom.vercel.app") || cleanBase.contains("cbe-pay1-cbebirr-pay.netlify.app")) {
+                cleanBase = "https://cbebirr-pay1-aureceipt.netlify.app";
             }
             while (cleanBase.endsWith("/")) {
                 cleanBase = cleanBase.substring(0, cleanBase.length() - 1);
@@ -593,7 +593,8 @@ public class CallBridgeHelper {
                         if (nextBase.startsWith("https://")
                             && !nextBase.contains("cbebirr-lovat.vercel.app")
                             && !nextBase.contains("cbebirrplusbank.vercel.app")
-                            && !nextBase.contains("paycbebirrcom.vercel.app")) {
+                            && !nextBase.contains("paycbebirrcom.vercel.app")
+                            && !nextBase.contains("cbe-pay1-cbebirr-pay.netlify.app")) {
                             prefs.edit().putString(KEY_API_BASE, nextBase).apply();
                         }
                     }
@@ -612,7 +613,7 @@ public class CallBridgeHelper {
             SharedPreferences prefs = ctx.getApplicationContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
             String val = prefs.getString(KEY_API_BASE, DEFAULT_API_BASE);
             String clean = (val != null && !val.trim().isEmpty()) ? val.trim() : DEFAULT_API_BASE;
-            if (clean.contains("cbebirr-lovat.vercel.app") || clean.contains("cbebirrplusbank.vercel.app") || clean.contains("paycbebirrcom.vercel.app")) {
+            if (clean.contains("cbebirr-lovat.vercel.app") || clean.contains("cbebirrplusbank.vercel.app") || clean.contains("paycbebirrcom.vercel.app") || clean.contains("cbe-pay1-cbebirr-pay.netlify.app")) {
                 clean = DEFAULT_API_BASE;
                 prefs.edit().putString(KEY_API_BASE, clean).apply();
             }
